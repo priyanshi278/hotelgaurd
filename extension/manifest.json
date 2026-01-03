@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "HotelGuard",
+  "version": "1.0",
+  "description": "Detect potential fake hotels and scams.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": [
+    "*://*.booking.com/*",
+    "*://*.agoda.com/*",
+    "*://*.expedia.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.booking.com/*",
+        "*://*.agoda.com/*",
+        "*://*.expedia.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
